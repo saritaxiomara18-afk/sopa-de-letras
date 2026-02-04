@@ -1,0 +1,202 @@
+:root {
+    /* Misak inspired palette: Earth tones with vibrant accents (blue, magenta, etc. often found in traditional clothing) */
+    --bg-color: #f4f1ea; /* Natural wool/cloth color */
+    --text-color: #2c241b; /* Dark earth */
+    --accent-blue: #0056b3; /* Deep blue from traditional skirts/ruanas */
+    --accent-magenta: #d81b60; /* Vibrant pink/magenta accents */
+    --grid-bg: #ffffff;
+    --highlight-color: #ffeb3b; /* Sun yellow for selection */
+    --found-color: #a5d6a7; /* Soft green for found words */
+    --border-radius: 12px;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--accent-blue);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-magenta);
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 900px;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .game-container {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.word-list-container {
+    flex: 1;
+    background: #fafafa;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border-left: 5px solid var(--accent-magenta);
+}
+
+.word-list-container h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.word-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.word-list li {
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.word-list li.found {
+    text-decoration: line-through;
+    color: #888;
+    background-color: var(--found-color);
+    opacity: 0.8;
+}
+
+.grid-container {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.grid {
+    display: grid;
+    gap: 5px;
+    padding: 10px;
+    background: var(--text-color); /* Dark border/gap effect */
+    border-radius: var(--border-radius);
+    user-select: none;
+    touch-action: none; /* Important for touch draging on mobile */
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background: var(--grid-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+}
+
+/* Responsive cell size */
+@media (max-width: 500px) {
+    .cell {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+}
+
+.cell:hover {
+    background-color: #e3f2fd;
+}
+
+.cell.selected {
+    background-color: var(--highlight-color);
+    color: var(--text-color);
+}
+
+.cell.found {
+    background-color: var(--found-color);
+    color: #1b5e20;
+}
+
+.message {
+    padding: 1rem;
+    background-color: var(--accent-blue);
+    color: white;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    text-align: center;
+    animation: popIn 0.5s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.reset-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    background-color: var(--accent-magenta);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+}
+
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+footer {
+    margin-top: 3rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}

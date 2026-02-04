@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sopa de Letras Misak - Namtrik</title>
+    <meta name="description" content="Juego de Sopa de Letras con palabras en Namtrik de la comunidad Misak.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>Namuy Wam - Sopa de Letras Misak</h1>
+        <p class="subtitle">Encuentra las palabras en Namtrik</p>
+    </header>
+
+    <main class="game-container">
+        <section class="word-list-container">
+            <h2>Palabras a encontrar</h2>
+            <ul id="word-list" class="word-list">
+                <!-- Words will be injected here by JS -->
+            </ul>
+        </section>
+
+        <section class="grid-container">
+            <div id="grid" class="grid">
+                <!-- Grid will be injected here by JS -->
+            </div>
+            <div id="message" class="message hidden">¡Muy bien! ¡Has encontrado todas las palabras!</div>
+            <button id="reset-btn" class="reset-btn">Reiniciar Juego</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hecho con respeto para la comunidad Misak</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
